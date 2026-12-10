@@ -188,7 +188,8 @@ def test_signature_is_deterministic_across_processes():
     )
     runs = {
         subprocess.run([sys.executable, "-c", code], capture_output=True,
-                       text=True, check=True).stdout.strip()
+                       stdin=subprocess.DEVNULL, text=True,
+                       check=True).stdout.strip()
         for _ in range(2)
     }
     assert len(runs) == 1
@@ -221,8 +222,12 @@ def test_contamination_detects_a_planted_cross_script_leak():
     sys.path.insert(0, str(ROOT / "src"))
     import pipeline
 
-    sentence_dev = "भारत एक विशाल देश है जहाँ अनेक भाषाएँ बोली जाती हैं"
-    sentence_lat = "bharat ek vishal desh hai jahan anek bhashayen boli jati hain"
+    # At least CROSS_SCRIPT_MIN_TOKENS long: the check refuses to judge short
+    # text, because a dozen common Hindi words overlap by chance constantly.
+    sentence_dev = ("भारत एक विशाल देश है जहाँ अनेक भाषाएँ बोली जाती हैं और "
+                    "हर राज्य की अपनी संस्कृति तथा परंपरा बहुत पुरानी है")
+    sentence_lat = ("bharat ek vishal desh hai jahan anek bhashayen boli jati hain aur "
+                    "har rajya ki apni sanskriti tatha parampara bahut purani hai")
 
     eval_rows = [{"id": "e1", "text": sentence_dev, "lang": "hi", "source": "s"}]
     head = normalize_for_compare(sentence_lat)[:pipeline.CROSS_SCRIPT_CHARS]
@@ -236,3 +241,39 @@ def test_contamination_detects_a_planted_cross_script_leak():
     assert len(found) == 1
     assert found[0]["train_ids"] == ["t1"]
     assert "cross_script" in found[0]["method"]
+
+
+def test_boilerplate_eval_item_is_not_treated_as_contamination():
+    """Hindi Wikipedia has tens of thousands of village stubs from one
+    template. A stub in the hold-out matches all of them, and an earlier run of
+    this pipeline deleted 6,717 training documents because of a single such
+    item. Over MAX_TRAIN_MATCHES the eval item is the problem, not the corpus."""
+    import pipeline
+    assert pipeline.MAX_TRAIN_MATCHES < 6717
+    rows = [{"eval_id": "e1", "train_ids": [f"t{i}" for i in range(500)],
+             "method": ["cross_script"]},
+            {"eval_id": "e2", "train_ids": ["t9"], "method": ["near_duplicate"]}]
+    templated = [r for r in rows if len(r["train_ids"]) > pipeline.MAX_TRAIN_MATCHES]
+    leaks = [r for r in rows if len(r["train_ids"]) <= pipeline.MAX_TRAIN_MATCHES]
+    assert [r["eval_id"] for r in templated] == ["e1"]
+    assert [r["eval_id"] for r in leaks] == ["e2"]
+
+
+def test_cross_script_ignores_mere_vocabulary_overlap():
+    """The bug the symmetric measure fixes: a long document that happens to
+    contain a short document's words is not a copy of it. A one-sided
+    |probe & train| / |probe| measure said it was."""
+    import pipeline
+
+    short_eval = "mujhe yeh plan theek lagta hai lekin thoda risky bhi hai yaar bhai"
+    long_train = (short_eval + " " + " ".join(
+        f"extra{i} alag shabd yahan" for i in range(40)))
+
+    eval_rows = [{"id": "e1", "text": short_eval, "lang": "hi-Latn", "source": "s"}]
+    head = normalize_for_compare(long_train)[:pipeline.CROSS_SCRIPT_CHARS]
+    train = {"t1": frozenset(head.split())}
+    idx = dedup.NearDupIndex()
+    idx.add("t1", head)
+
+    found = pipeline.check_contamination(eval_rows, {}, train, idx, {"t1"})
+    assert found == [], found

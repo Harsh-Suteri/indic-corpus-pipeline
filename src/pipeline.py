@@ -42,7 +42,7 @@ import json
 import shutil
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -57,10 +57,20 @@ from readers import iter_documents, source_dirs, data_files, SourceMeta
 
 KEEP_LANGS = ("hi", "hi-Latn")
 EVAL_PER_LANG = 100
+# More candidates than we need, because a selected document can still be
+# dropped later as a duplicate or excluded as boilerplate. Pass 1 cannot know
+# that, so it over-selects and pass 2 trims deterministically.
+EVAL_CANDIDATES_PER_LANG = 180
+# An eval item matching more than this many training documents is not
+# contaminated - it is boilerplate. See check_contamination.
+MAX_TRAIN_MATCHES = 25
 CONTAMINATION_NEAR = 0.80   # looser than dedup: a leak is worth catching early
 CROSS_SCRIPT_CHARS = 300    # prefix compared across scripts, see check_contamination
-CROSS_SCRIPT_OVERLAP = 0.80
-CROSS_SCRIPT_MIN_TOKENS = 6
+# Symmetric, not one-sided. A one-sided measure - |probe and train| / |probe| -
+# fires whenever a long document happens to contain a short document's
+# vocabulary, which for Hindi stubs built from the same template is constantly.
+CROSS_SCRIPT_JACCARD = 0.60
+CROSS_SCRIPT_MIN_TOKENS = 12
 LEDGER_PROGRESS_EVERY = 20000
 
 
@@ -248,18 +258,46 @@ def run(raw_dir: Path, out_dir: Path) -> dict:
     # Eval set + contamination.
     # ----------------------------------------------------------------------- #
     print("checking the eval set for contamination ...", flush=True)
-    # The eval documents are in the LSH index too - they have to be, or an eval
-    # item that is itself a duplicate would slip through dedup. So the
-    # contamination check is restricted to ids that actually reached the
-    # training corpus; otherwise every eval item matches itself at 1.0.
-    contamination = check_contamination(eval_rows, train_exact, train_translit,
-                                        near_index, set(train_translit))
-    leaking = {tid for row in contamination for tid in row["train_ids"]}
-    print(f"  {len(contamination)} eval items affected, "
-          f"{len(leaking)} training documents removed", flush=True)
+    raw_contamination = check_contamination(eval_rows, train_exact, train_translit,
+                                            near_index, set(train_translit))
 
-    # Remove the leaking training documents. Done as a filtering pass over the
-    # staged shard so the published corpus never contained them.
+    # An eval item that matches thousands of training documents is not a leak.
+    # Hindi Wikipedia contains tens of thousands of village and census stubs
+    # built from one template - "X is a village in Y district of Z state", then
+    # See also / References / External links - so a stub that happens to land
+    # in the hold-out legitimately resembles every other stub. Deleting its
+    # matches would have removed 6,717 documents on one eval item in an earlier
+    # run of this pipeline, which is 10% of the corpus thrown away to protect a
+    # measurement that was worthless anyway: a templated stub tells you nothing
+    # about the model. So the action is to drop the eval item, not the training
+    # data, and to say so.
+    templated = [r for r in raw_contamination if len(r["train_ids"]) > MAX_TRAIN_MATCHES]
+    contamination = [r for r in raw_contamination if len(r["train_ids"]) <= MAX_TRAIN_MATCHES]
+    templated_ids = {r["eval_id"] for r in templated}
+    leaking = {tid for row in contamination for tid in row["train_ids"]}
+    print(f"  {len(raw_contamination)} eval items matched training text; "
+          f"{len(templated)} excluded as boilerplate, {len(contamination)} treated "
+          f"as leaks ({len(leaking)} training documents removed)", flush=True)
+
+    # Final eval set: boilerplate removed, then trimmed to EVAL_PER_LANG per
+    # language in hash order so the result is deterministic and balanced.
+    survivors = [r for r in eval_rows if r["id"] not in templated_ids]
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    for r in survivors:
+        grouped[r["lang"]].append(r)
+    final_eval: list[dict] = []
+    for lang in sorted(grouped):
+        rows = sorted(grouped[lang], key=lambda r: doc_hash(r["id"]))
+        final_eval.extend(rows[:EVAL_PER_LANG])
+    final_eval_ids = {r["id"] for r in final_eval}
+
+    # Held-out documents that did not make the final eval set are ordinary
+    # corpus documents and go back into training rather than being discarded.
+    returned = [r for r in eval_rows if r["id"] not in final_eval_ids]
+    counts["eval"] = len(final_eval)
+    counts["eval_excluded_boilerplate"] = len(templated)
+    counts["eval_returned_to_training"] = len(returned)
+
     kept_after = 0
     final_clean = staging / "clean" / "part-0.final.jsonl.gz"
     with gzip.open(clean_path, "rt", encoding="utf-8") as src, \
@@ -275,13 +313,27 @@ def run(raw_dir: Path, out_dir: Path) -> dict:
                 continue
             dst.write(line)
             kept_after += 1
+        for row in sorted(returned, key=lambda r: r["id"]):
+            dst.write(json.dumps(row, ensure_ascii=False) + "\n")
+            kept_after += 1
+            reason = ("eval_item_excluded_as_boilerplate"
+                      if row["id"] in templated_ids else "surplus_eval_candidate")
+            ledger.write(json.dumps(
+                {"id": row["id"], "status": "kept", "stage": "clean",
+                 "reason": reason, "dup_of": None}, ensure_ascii=False) + "\n")
     clean_path.unlink()
     final_clean.rename(clean_path)
     counts["kept_after_decontamination"] = kept_after
 
     with open(staging / "eval.jsonl", "w", encoding="utf-8", newline="\n") as fh:
-        for row in sorted(eval_rows, key=lambda r: r["id"]):
+        for row in sorted(final_eval, key=lambda r: r["id"]):
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    with open(staging / "eval_excluded_boilerplate.jsonl", "w", encoding="utf-8",
+              newline="\n") as fh:
+        for row in sorted(templated, key=lambda r: r["eval_id"]):
+            fh.write(json.dumps(
+                {"eval_id": row["eval_id"], "train_match_count": len(row["train_ids"]),
+                 "method": row["method"]}, ensure_ascii=False) + "\n")
     with open(staging / "contamination.jsonl", "w", encoding="utf-8", newline="\n") as fh:
         for row in sorted(contamination, key=lambda r: r["eval_id"]):
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -294,7 +346,8 @@ def run(raw_dir: Path, out_dir: Path) -> dict:
             fh.write(json.dumps({"a": a, "b": b, "similarity": s}) + "\n")
 
     manifest = build_manifest(raw_dir, sources, counts, funnel, pii_counts,
-                              eval_ids_by_lang, contamination, started)
+                              eval_ids_by_lang, contamination, started,
+                              final_eval, templated)
     with open(staging / "manifest.json", "w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=2, sort_keys=True)
 
@@ -337,15 +390,23 @@ def check_contamination(eval_rows, train_exact, train_translit, near_index,
         probe = translit.to_latin(head) if row["lang"] == "hi" else head
         probe_tokens = frozenset(probe.split())
         if len(probe_tokens) >= CROSS_SCRIPT_MIN_TOKENS:
-            need = CROSS_SCRIPT_OVERLAP * len(probe_tokens)
+            np = len(probe_tokens)
+            # Jaccard >= t implies |intersection| >= t/(1+t) * |probe| and
+            # |train| >= t * |probe|. Both are O(1) checks that skip almost
+            # every candidate before any set intersection is computed.
+            min_inter = CROSS_SCRIPT_JACCARD / (1 + CROSS_SCRIPT_JACCARD) * np
+            min_size = CROSS_SCRIPT_JACCARD * np
+            max_size = np / CROSS_SCRIPT_JACCARD
             for train_id, train_tokens in train_translit.items():
                 if train_id == row["id"]:
                     continue
-                # Cheap bound first: a set smaller than the required overlap
-                # cannot reach it, and len() is O(1).
-                if len(train_tokens) < need:
+                nt = len(train_tokens)
+                if nt < min_size or nt > max_size:
                     continue
-                if len(probe_tokens & train_tokens) >= need:
+                inter = len(probe_tokens & train_tokens)
+                if inter < min_inter:
+                    continue
+                if inter / (np + nt - inter) >= CROSS_SCRIPT_JACCARD:
                     hits["cross_script"].append(train_id)
 
         if hits:
@@ -359,7 +420,8 @@ def check_contamination(eval_rows, train_exact, train_translit, near_index,
 
 
 def build_manifest(raw_dir, sources, counts, funnel, pii_counts,
-                   eval_ids_by_lang, contamination, started) -> dict:
+                   eval_ids_by_lang, contamination, started,
+                   final_eval=(), templated=()) -> dict:
     src_entries = []
     for directory in source_dirs(raw_dir):
         meta = sources.get(directory.name) or SourceMeta.load(directory)
@@ -399,14 +461,19 @@ def build_manifest(raw_dir, sources, counts, funnel, pii_counts,
             },
             "contamination_near": CONTAMINATION_NEAR,
             "cross_script_chars": CROSS_SCRIPT_CHARS,
-            "cross_script_overlap": CROSS_SCRIPT_OVERLAP,
+            "cross_script_jaccard": CROSS_SCRIPT_JACCARD,
+            "cross_script_min_tokens": CROSS_SCRIPT_MIN_TOKENS,
+            "max_train_matches": MAX_TRAIN_MATCHES,
+            "eval_candidates_per_lang": EVAL_CANDIDATES_PER_LANG,
             "eval_per_lang": EVAL_PER_LANG,
         },
         "counts": dict(sorted(counts.items())),
         "funnel_by_language": {k: dict(sorted(v.items())) for k, v in sorted(funnel.items())},
         "pii_redactions": dict(sorted(pii_counts.items())),
-        "eval_set": {k: len(v) for k, v in sorted(eval_ids_by_lang.items())},
+        "eval_candidates_per_language": {k: len(v) for k, v in sorted(eval_ids_by_lang.items())},
+        "eval_set": dict(sorted(Counter(r["lang"] for r in final_eval).items())),
         "contamination_affected": len(contamination),
+        "eval_excluded_as_boilerplate": len(templated),
     }
 
 
