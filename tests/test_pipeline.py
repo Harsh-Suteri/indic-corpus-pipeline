@@ -226,7 +226,9 @@ def test_contamination_detects_a_planted_cross_script_leak():
 
     eval_rows = [{"id": "e1", "text": sentence_dev, "lang": "hi", "source": "s"}]
     head = normalize_for_compare(sentence_lat)[:pipeline.CROSS_SCRIPT_CHARS]
-    train_translit = {"t1": head}
+    # train_translit holds frozen token sets, built once per document, so the
+    # 200-eval x N-train comparison does no string work.
+    train_translit = {"t1": frozenset(head.split())}
     idx = dedup.NearDupIndex()
     idx.add("t1", head)
 

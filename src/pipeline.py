@@ -60,6 +60,7 @@ EVAL_PER_LANG = 100
 CONTAMINATION_NEAR = 0.80   # looser than dedup: a leak is worth catching early
 CROSS_SCRIPT_CHARS = 300    # prefix compared across scripts, see check_contamination
 CROSS_SCRIPT_OVERLAP = 0.80
+CROSS_SCRIPT_MIN_TOKENS = 6
 LEDGER_PROGRESS_EVERY = 20000
 
 
@@ -230,9 +231,15 @@ def run(raw_dir: Path, out_dir: Path) -> dict:
             # Cross-script probe key: both scripts reduced to the same coarse
             # romanized form, bounded to a prefix so the all-pairs comparison
             # in check_contamination stays cheap.
+            # Cross-script probe key, stored as a frozen token set rather than
+            # a string. check_contamination compares 200 eval items against
+            # every training document; splitting the text inside that loop
+            # would be 200 x N splits instead of N.
             head = compare[:CROSS_SCRIPT_CHARS]
-            train_translit[doc.id] = (head if lang == "hi-Latn"
-                                      else translit.to_latin(head))
+            romanized = head if lang == "hi-Latn" else translit.to_latin(head)
+            tokens = frozenset(romanized.split())
+            if len(tokens) >= CROSS_SCRIPT_MIN_TOKENS:
+                train_translit[doc.id] = tokens
             ledger.write(json.dumps(
                 {"id": doc.id, "status": "kept", "stage": "clean",
                  "reason": "", "dup_of": None}, ensure_ascii=False) + "\n")
@@ -328,16 +335,17 @@ def check_contamination(eval_rows, train_exact, train_translit, near_index,
         # Cross-script: a Devanagari eval item copied into a Latin-script source.
         head = compare[:CROSS_SCRIPT_CHARS]
         probe = translit.to_latin(head) if row["lang"] == "hi" else head
-        probe_tokens = set(probe.split())
-        if len(probe_tokens) >= 6:
-            for train_id, train_text in train_translit.items():
+        probe_tokens = frozenset(probe.split())
+        if len(probe_tokens) >= CROSS_SCRIPT_MIN_TOKENS:
+            need = CROSS_SCRIPT_OVERLAP * len(probe_tokens)
+            for train_id, train_tokens in train_translit.items():
                 if train_id == row["id"]:
                     continue
-                train_tokens = set(train_text.split())
-                if len(train_tokens) < 6:
+                # Cheap bound first: a set smaller than the required overlap
+                # cannot reach it, and len() is O(1).
+                if len(train_tokens) < need:
                     continue
-                overlap = len(probe_tokens & train_tokens) / len(probe_tokens)
-                if overlap >= CROSS_SCRIPT_OVERLAP and train_id not in hits["cross_script"]:
+                if len(probe_tokens & train_tokens) >= need:
                     hits["cross_script"].append(train_id)
 
         if hits:
