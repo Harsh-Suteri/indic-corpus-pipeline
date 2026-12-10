@@ -7,12 +7,22 @@ send the full dataset." Two properties matter:
 
 * Random, not the first 1,000 rows. The clean shard is in input order, so its
   first rows are all Wikipedia and the reader would see none of the Hinglish.
-* Reproducible. The sample is chosen by blake2b of the document id, taking the
+* Reproducible. The sample is chosen by hashing the document id and taking the
   n smallest - so anyone who reruns this gets the same 1,000 rows, and the
   sample can be regenerated from the corpus without being stored twice.
 
 Reservoir sampling with a seeded RNG would also be reproducible, but it depends
 on the order rows arrive in; hashing the id does not.
+
+The SALT is not decoration. The eval hold-out in pipeline.py also ranks
+documents by blake2b of the id and also takes the smallest, so an unsalted
+sample draws from precisely the band the hold-out has already emptied. The two
+are then anti-correlated, and the damage falls on the smaller language: with
+6,268 Hinglish documents in the corpus and 180 per language reserved for eval,
+an unsalted 1,000-row sample returned 20 Hinglish rows where 96 were expected -
+five times under-represented, which for a sample whose entire purpose is to let
+a reviewer judge the Hinglish is the difference between useful and misleading.
+Salting makes the two orderings independent.
 """
 
 from __future__ import annotations
@@ -25,8 +35,12 @@ import sys
 from pathlib import Path
 
 
+SALT = b"sample-v1"
+
+
 def key(doc_id: str) -> int:
-    return int.from_bytes(hashlib.blake2b(doc_id.encode(), digest_size=8).digest(), "big")
+    return int.from_bytes(
+        hashlib.blake2b(doc_id.encode(), digest_size=8, person=SALT).digest(), "big")
 
 
 def main() -> int:
@@ -61,6 +75,8 @@ def main() -> int:
         langs[lang] = langs.get(lang, 0) + 1
     print(f"{len(chosen)} of {total} rows -> {target}")
     print("by language:", dict(sorted(langs.items())))
+    for lang, n in sorted(langs.items()):
+        print(f"  {lang}: {100 * n / len(chosen):.1f}% of the sample")
     return 0
 
 

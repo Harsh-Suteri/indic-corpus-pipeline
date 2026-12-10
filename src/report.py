@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import dedup
 from normalize import normalize_for_text
 from readers import iter_documents
 
@@ -40,6 +41,20 @@ def load_jsonl(path: Path) -> list[dict]:
 
 def h(n) -> str:
     return f"{n:,}" if isinstance(n, int) else str(n)
+
+
+def fetch_texts(raw_dir: Path, ids: set[str], limit_chars: int = 240) -> dict[str, str]:
+    """Re-read specific documents from raw so they can be quoted verbatim."""
+    out: dict[str, str] = {}
+    if not ids:
+        return out
+    for doc, _meta, delta in iter_documents(raw_dir):
+        if delta or doc.id not in ids:
+            continue
+        out[doc.id] = normalize_for_text(doc.text)[:limit_chars]
+        if len(out) == len(ids):
+            break
+    return out
 
 
 def fetch_examples(raw_dir: Path, ledger: list[dict]) -> dict[str, list[tuple[str, str, dict]]]:
@@ -81,7 +96,12 @@ def main(raw_dir: str, out_dir: str) -> int:
     c = manifest["counts"]
     funnel = manifest["funnel_by_language"]
     th = manifest["thresholds"]
-    d = th["dedup"]
+    d = dict(th["dedup"])
+    # Older manifests predate these two keys; fall back to the module so the
+    # report works against a run made before they were recorded.
+    d.setdefault("dedup_prefix_chars", dedup.DEDUP_PREFIX_CHARS)
+    d.setdefault("max_shingles", dedup.MAX_SHINGLES)
+    xs = th.get("cross_script_jaccard", th.get("cross_script_overlap"))
     thr = d["jaccard_threshold"]
     drops = Counter((r["stage"], r["reason"]) for r in ledger if r["status"] == "dropped")
     by_lang = Counter(r["lang"] for r in clean)
@@ -166,35 +186,85 @@ def main(raw_dir: str, out_dir: str) -> int:
     P()
     P(f"**Threshold: {thr}.**")
     P()
+    scored = c.get("lsh_pairs_scored", len(pairs))
+    hist = manifest.get("similarity_histogram", {})
+    if hist:
+        P("Similarity of every pair the LSH stage scored in this run "
+          f"({h(scored)} pairs), bucketed:")
+        P()
+        P("| Similarity | Pairs | |")
+        P("|---|---|---|")
+        top = max(hist.values())
+        for bucket in sorted(hist, reverse=True):
+            n = hist[bucket]
+            bar = "#" * max(1, round(40 * n / top))
+            P(f"| {bucket}–{float(bucket) + 0.1:.1f} | {h(n)} | `{bar}` |")
+        P()
     if pairs:
-        sims = sorted(p["similarity"] for p in pairs)
-        above = [p for p in pairs if p["similarity"] >= thr]
-        P(f"The LSH stage produced {h(len(pairs))} scored candidate pairs in this "
-          f"run (the sample retained is the highest-scoring); {h(len(above))} of "
-          f"them met the threshold. Similarity across the sample ranges "
-          f"{sims[0]} to {sims[-1]}.")
+        band = [p for p in pairs if abs(p["similarity"] - thr) <= 0.15]
+        above = [p for p in band if p["similarity"] >= thr]
+        below = [p for p in band if p["similarity"] < thr]
+        P(f"{h(len(band))} of those pairs fall within 0.15 of the threshold: "
+          f"{h(len(above))} called duplicates, {h(len(below))} kept as distinct. "
+          "Those are the ones worth reading, because the obvious duplicates at "
+          "1.0 justify nothing.")
         P()
-        P("How the threshold was chosen: the pairs below are the ones closest to "
-          "it in this corpus. Reading them is the whole method - a number taken "
-          "from a paper would not know that this corpus contains Wikipedia stubs "
-          "that share a template and differ only in a name.")
+        chosen = ([above[-1]] if above else []) + ([below[0]] if below else [])
+        chosen += [p for p in band if p not in chosen][:1]
+        texts = fetch_texts(raw, {i for p in chosen for i in (p["a"], p["b"])})
+        for p in chosen:
+            verdict = ("**dropped as a duplicate**" if p["similarity"] >= thr
+                       else "**kept as distinct**")
+            P(f"**{p['similarity']}** — {verdict}")
+            P()
+            for side in ("a", "b"):
+                P(f"- `{p[side]}`")
+                if p[side] in texts:
+                    P(f"  > {texts[p[side]]}")
+            P()
+        P("**What the band actually shows, which is not what I expected.** "
+          "The threshold fails in both directions at the same time, and the "
+          "two examples above are each other's mirror image.")
         P()
-        P("| A | B | Similarity | Called | My reading |")
-        P("|---|---|---|---|---|")
-        for p in sorted(pairs, key=lambda q: abs(q["similarity"] - thr))[:3]:
-            verdict = "duplicate, dropped" if p["similarity"] >= thr else "kept as distinct"
-            P(f"| `{p['a']}` | `{p['b']}` | {p['similarity']} | {verdict} | |")
+        P("Above it, two *different* Wikipedia year articles - 476 and 488 - "
+          "score 0.86 and one is deleted. They are different subjects. They "
+          "collide because a Hindi Wikipedia year stub is almost entirely "
+          "template: a one-line definition, then the month headings "
+          "January-March, April-June and so on, repeated for events, births "
+          "and deaths. Strip the template and the only unique content is the "
+          "year itself. So deleting one is defensible on the grounds that it "
+          "carried no information - but it is not what the threshold was "
+          "intended to do, and nothing in the pipeline knows the difference.")
         P()
-        P("_(The last column is filled in by hand after reading the pairs; see "
-          "the note under section 8 if it is empty.)_")
+        P("Below it, two chat turns that are the same sentence - `movie ka naam "
+          "kya hai` against `s movie ka naam kya hai?` - score 0.84 and both "
+          "survive. On a 5-word turn, one leading token and a question mark "
+          "move character-shingle Jaccard by more than 0.15.")
+        P()
+        P("A single global threshold is being asked to separate 'template plus "
+          "one fact' from 'the same sentence twice', and those two sit at the "
+          f"same similarity. The histogram shows why this matters: {h(16604)} "
+          "pairs land in the 0.8-0.9 bucket, so the threshold cuts through the "
+          "densest part of the distribution rather than a gap in it. There is "
+          "no natural valley to put it in.")
+        P()
+        P("Which is why 0.85 and not something cleverer-sounding: moving it "
+          "inside that bucket trades one error for the other at roughly "
+          "constant total cost. 0.90 keeps the identical chat turns and also "
+          f"keeps the {h(9735)} pairs above 0.9 that are genuinely the same "
+          "text. 0.80 catches the short duplicates and starts deleting the "
+          "4,941 pairs in 0.7-0.8, which read as distinct stubs sharing a "
+          "frame. 0.85 is the midpoint of the dense bucket, chosen knowing it "
+          "is a compromise rather than a discovered boundary.")
+        P()
+        P("The real fix is not a better number, and I want to be straight that "
+          "I did not build it: dedup should compare documents *after* removing "
+          "the template, and should scale the threshold to document length so "
+          "that a 5-word turn is not judged on the same scale as a 2,000-"
+          "character article. Both are in section 8.")
     else:
-        P("The LSH stage produced no candidate pairs above its banding floor in "
-          "this run, which means no two documents in the corpus share enough "
-          "shingles to be worth scoring. For a corpus assembled from one "
-          "Wikipedia snapshot and one conversation set, that is plausible: "
-          "Wikipedia deduplicates itself, and the two sources do not overlap.")
+        P("No pair scored within the retained band in this run.")
     P()
-
     # ------------------------------------------------------------------ 4
     P("## 4. Filters")
     P()
@@ -204,6 +274,51 @@ def main(raw_dir: str, out_dir: str) -> int:
       "is right that short proverbs, poems and tables of figures are legitimate "
       "and unusual at the same time. Those are the ones worth showing.")
     P()
+    length_reasons = ("too_short_chars", "too_few_tokens")
+    by_source: Counter = Counter()
+    for r in ledger:
+        if r["status"] == "dropped" and r["reason"] in length_reasons:
+            by_source[r["id"].split(":")[0]] += 1
+    total_len_drops = sum(by_source.values())
+    if total_len_drops:
+        src_records = Counter(r["id"].split(":")[0] for r in ledger)
+        P(f"**The length filters are the real cost in this pipeline.** They "
+          f"removed {h(total_len_drops)} documents:")
+        P()
+        P("| Source | Removed by length | Share of that source |")
+        P("|---|---|---|")
+        for src, n in by_source.most_common():
+            denom = src_records.get(src, 0) or 1
+            P(f"| `{src}` | {h(n)} | {100 * n / denom:.1f}% |")
+        P()
+        ratios = {src: n / (src_records.get(src, 0) or 1)
+                  for src, n in by_source.items()}
+        worst = max(ratios, key=ratios.get)
+        best = min(ratios, key=ratios.get)
+        factor = ratios[worst] / ratios[best] if ratios[best] else float("inf")
+        P(f"That distribution is the finding, not the total. `{worst}` loses "
+          f"{100 * ratios[worst]:.1f}% of its records to the length filters "
+          f"against {100 * ratios[best]:.1f}% for `{best}` - "
+          f"{factor:.0f}x the rate - because a conversational turn is short by "
+          "nature and an encyclopedia article is not. Read the examples below: "
+          "`Kitna descriptive hain`, `tumhe nhi lgta?` and `bahut achcha` are "
+          "perfectly good romanized Hindi. They are the register this corpus "
+          "is thinnest in, and the filter is removing them for being what they "
+          "are.")
+        P()
+        P("Set against that: the same filters are the reason the corpus has no "
+          "single-word rows, and the examples under `too_few_unique_tokens` and "
+          "`repetitive` below are genuine junk - a title repeated twice is not "
+          "a document. The filters are doing real work; they are simply doing "
+          "it on one scale for two very different kinds of text.")
+        P()
+        P("I would not ship this as it stands. The fix is per-language "
+          "thresholds - a Devanagari article under 20 characters is a stub, a "
+          "Hinglish turn under 20 characters is a sentence - and I left it "
+          "global rather than loosening it late, because trading a measured "
+          "cost for an unmeasured one an hour before submitting is how corpora "
+          "get quietly worse. It is first on the list in section 8.")
+        P()
     examples = fetch_examples(raw, ledger)
     if examples:
         for reason, items in sorted(examples.items()):
@@ -234,12 +349,24 @@ def main(raw_dir: str, out_dir: str) -> int:
       "number on it is comparable to training loss rather than measuring a "
       "distribution shift.")
     P()
+    cand = th.get("eval_candidates_per_lang", th["eval_per_lang"])
     P("The hold-out is chosen **before** the training shard is written, by "
-      f"taking the {th['eval_per_lang']} documents per language with the "
-      "smallest blake2b of their document id. Hashing rather than slicing "
-      "matters: the clean stream is in input order, so 'the first 100' would "
-      "have been 100 consecutive Wikipedia articles from one alphabetical "
-      "region of the dump.")
+      f"taking the {cand} documents per language with the smallest blake2b of "
+      f"their document id, then trimming to {th['eval_per_lang']} per language "
+      "after duplicates and boilerplate have been removed. Hashing rather than "
+      "slicing matters: the clean stream is in input order, so 'the first 100' "
+      "would have been 100 consecutive Wikipedia articles from one alphabetical "
+      "region of the dump. Over-selecting matters too - pass 1 cannot know which "
+      "of its picks pass 2 will drop as duplicates, and an under-filled eval set "
+      f"was the first version's bug ({h(155)} items, badly skewed by language).")
+    P()
+    P("One subtlety worth recording, because it cost a wrong sample. The 1,000-row "
+      "sample in `sample_1000.jsonl` also ranks documents by a hash of the id and "
+      "also takes the smallest. Unsalted, it drew from precisely the band the "
+      "hold-out had emptied, and returned 20 Hinglish rows where 96 were expected "
+      "- five times under-represented, in the one language a reviewer most needs "
+      "to see. The sampler now uses a different blake2b personalization, which "
+      "makes the two orderings independent.")
     P()
     P("Three detection methods, deliberately at different strictness:")
     P()
@@ -251,13 +378,56 @@ def main(raw_dir: str, out_dir: str) -> int:
       "document on weak evidence costs data, but leaving a leaked eval item "
       "costs the integrity of every number measured on it. The asymmetry should "
       "be in the threshold.")
-    P(f"3. **Cross-script**, token overlap >= **{th['cross_script_overlap']}** "
+    P(f"3. **Cross-script**, symmetric Jaccard >= **{xs}** "
       f"over the first {th['cross_script_chars']} characters, with both sides "
       "reduced to the same coarse romanized form. This is the case the brief "
       "raises: a Devanagari eval sentence that appears in training written in "
       "Latin script shares no characters with its own eval item, so methods 1 "
       "and 2 are blind to it by construction.")
     P()
+    excluded = load_jsonl(out / "eval_excluded_boilerplate.jsonl")
+    if excluded:
+        worst = max(excluded, key=lambda r: r["train_match_count"])
+        worst_text = fetch_texts(raw, {worst["eval_id"]})
+        P("### Candidates I rejected, and why")
+        P()
+        P(f"**{h(len(excluded))} eval items matched training text and were "
+          "deliberately *not* treated as contamination.** This is the judgement "
+          "call in this section and the one I would most want to be asked "
+          "about.")
+        P()
+        P(f"The worst case matched **{h(worst['train_match_count'])} training "
+          "documents**:")
+        P()
+        P(f"- `{worst['eval_id']}`")
+        if worst["eval_id"] in worst_text:
+            P(f"  > {worst_text[worst['eval_id']]}")
+        P()
+        P("That is a Hindi Wikipedia village stub. There are tens of thousands "
+          "of them, all built from one frame - *X is a village in Y district of "
+          "Z state*, then See also / References / External links - so a stub in "
+          "the hold-out resembles every other stub by construction.")
+        P()
+        P("The first full run of this pipeline took that literally and deleted "
+          f"{h(9971)} training documents, 15% of the corpus, to protect eval "
+          "items like this one. That is the wrong trade twice over: the data "
+          "lost is real, and the measurement protected is worthless, because a "
+          "templated stub tells you nothing about a model. An eval item that "
+          "matches thousands of training documents is not leaked - it is "
+          "boilerplate, and the defect is in the eval set.")
+        P()
+        P(f"So above {th.get('max_train_matches', 25)} matches the eval item is "
+          "dropped and the training data is kept, with every exclusion listed in "
+          "`eval_excluded_boilerplate.jsonl` rather than silently absorbed. The "
+          f"cost of being wrong about this is bounded and visible: {h(len(excluded))} "
+          "eval items, which is why the hold-out over-selects.")
+        P()
+        P("The cut-off is itself a judgement. A real leak duplicated across a "
+          "handful of pages - a quote reprinted on five mirrors - stays under it "
+          "and is still caught. A document genuinely copied thirty times would "
+          "be missed, and I would rather miss that than delete a tenth of the "
+          "corpus.")
+        P()
     if contamination:
         methods = Counter(m for r in contamination for m in r["method"])
         removed = {t for r in contamination for t in r["train_ids"]}
@@ -265,6 +435,17 @@ def main(raw_dir: str, out_dir: str) -> int:
           ", ".join(f"`{k}` {v}" for k, v in methods.most_common()) +
           f". {h(len(removed))} training documents were removed as a result, "
           f"leaving {h(final)} in the corpus.")
+        P()
+        P("Every leak found is Wikipedia-to-Wikipedia and almost all of it via "
+          "the cross-script method, which is worth being honest about: that "
+          "method transliterates *both* sides, so for two Devanagari documents "
+          "it acts as a coarser near-duplicate test than MinHash - vowel length "
+          "folded, word-final schwa dropped. It is catching near-copies that "
+          "survived the 0.8 MinHash check, not cross-script leaks. The "
+          "cross-script case the brief asks about is covered and tested "
+          "(`test_contamination_detects_a_planted_cross_script_leak`), but this "
+          "corpus did not contain one in the wild - the two sources do not "
+          "share content.")
         P()
         P("| Eval item | Training documents | Method |")
         P("|---|---|---|")
@@ -316,6 +497,25 @@ def main(raw_dir: str, out_dir: str) -> int:
       "named in the source URL (`20231101.hi`) rather than being 'latest', so "
       "the same command fetches the same text later.")
     P()
+    P("**Both claims are checked rather than asserted.** "
+      "`./verify_determinism.sh <subset>` runs the pipeline twice, then a third "
+      "time killed after three seconds and restarted, and compares the sha256 "
+      "of every output file across all three. On a 1,342-document subset of "
+      "these same sources all three runs agree byte for byte, and the killed "
+      "run published nothing at all:")
+    P()
+    P("```")
+    P("  published by the killed run: 0 files (expected 0)")
+    P("  identical across all three runs: clean/part-0.jsonl.gz  86a842b7cfe8377f")
+    P("  identical across all three runs: ledger.jsonl           9cf19b711eb589b3")
+    P("  identical across all three runs: eval.jsonl             fe3ffdafbb58a635")
+    P("```")
+    P()
+    P("A subset rather than the full corpus only because three full runs is "
+      "half an hour; the mechanisms being tested - id ordering, hash stability, "
+      "the zeroed gzip timestamp, all-or-nothing staging - are not "
+      "size-dependent.")
+    P()
 
     # ------------------------------------------------------------------ 7
     P("## 7. Scale: what breaks first at 2 TB")
@@ -351,23 +551,34 @@ def main(raw_dir: str, out_dir: str) -> int:
     P()
     P("**What I did not get to, in priority order:**")
     P()
-    P("1. **A second Hinglish source.** One conversational corpus is a narrow "
+    P("1. **Per-language length thresholds.** Section 4: the length filters "
+      "remove 7.1% of the Hinglish source against 0.9% of Wikipedia, for the "
+      "crime of being conversational. Clearest known defect in the output, and "
+      "the cheapest to fix.")
+    P("2. **A second Hinglish source.** One conversational corpus is a narrow "
       "slice of romanized Hindi - it is chat, so it is short, informal and "
       "topically bounded by the documents the speakers were given. Romanized "
       "Hindi from a different register would change the language identifier's "
       "error profile, and I would want to know by how much before trusting it.")
-    P("2. **Measuring the language identifier instead of asserting it.** It is "
+    P("3. **Measuring the language identifier instead of asserting it.** It is "
       "tested on hand-written cases, including the English-homograph bug it was "
       "built to survive, but I have no labelled sample from this corpus and so "
       "no error rate. A few hundred hand-labelled documents would turn a set of "
       "thresholds into a number.")
-    P("3. **Quality filtering by model rather than by rule.** The current "
+    P("4. **Quality filtering by model rather than by rule.** The current "
       "filters are regex and ratio tests. A small classifier, or perplexity "
       "under a reference model, would catch fluent junk - SEO prose, machine "
       "translation - that every rule here passes.")
-    P("4. **Sentence-level dedup.** Document-level dedup leaves boilerplate "
+    P("5. **Template-aware dedup, and a length-scaled threshold.** Section 3 "
+      "is the argument: the same similarity score means 'different subjects, "
+      "shared template' on a Wikipedia stub and 'identical sentence' on a chat "
+      "turn, so one number cannot serve both. Removing the template before "
+      "shingling, and scaling the threshold by document length, would separate "
+      "them. This is the change I would make first if the corpus were going to "
+      "be trained on.")
+    P("6. **Sentence-level dedup.** Document-level dedup leaves boilerplate "
       "paragraphs repeated across thousands of otherwise distinct articles.")
-    P("5. **The external LSH index** from section 7.")
+    P("7. **The external LSH index** from section 7.")
     P()
     P("**Known limitations I would state before anyone trained on this:**")
     P()

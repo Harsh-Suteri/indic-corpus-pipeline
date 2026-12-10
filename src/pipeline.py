@@ -23,8 +23,10 @@ half-written shard plus a resume equals a clean run, and that is a much harder
 thing to be sure of.
 
 Eval hold-out. Two passes over raw. Pass 1 is cheap (read, normalize, language,
-quality) and selects the hold-out ids: the EVAL_PER_LANG documents with the
-smallest blake2b(id) per language. Picking by hash rather than by position
+quality) and selects the hold-out candidates: the EVAL_CANDIDATES_PER_LANG
+documents with the smallest blake2b(id) per language. It over-selects, because
+a chosen document can still be dropped as a duplicate or excluded as
+boilerplate in pass 2, and pass 2 trims to EVAL_PER_LANG in hash order. Picking by hash rather than by position
 means the eval set is not "the first 100 articles", and capping by count keeps
 it at the size the brief asks for. Pass 2 does the real work and routes those
 ids to eval instead of clean. The alternative, a one-pass reservoir, cannot
@@ -117,13 +119,13 @@ def select_eval_ids(raw_dir: Path) -> dict[str, set[str]]:
             continue
         bucket = best[lang]
         bucket.append((doc_hash(doc.id), doc.id))
-        if len(bucket) > EVAL_PER_LANG * 4:
+        if len(bucket) > EVAL_CANDIDATES_PER_LANG * 4:
             bucket.sort()
-            del bucket[EVAL_PER_LANG:]
+            del bucket[EVAL_CANDIDATES_PER_LANG:]
     out: dict[str, set[str]] = {}
     for lang, bucket in best.items():
         bucket.sort()
-        out[lang] = {doc_id for _h, doc_id in bucket[:EVAL_PER_LANG]}
+        out[lang] = {doc_id for _h, doc_id in bucket[:EVAL_CANDIDATES_PER_LANG]}
     return out
 
 
@@ -338,13 +340,18 @@ def run(raw_dir: Path, out_dir: Path) -> dict:
         for row in sorted(contamination, key=lambda r: r["eval_id"]):
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
-    # A sample of scored near-duplicate pairs, so the threshold in DECISIONS.md
-    # can be justified from this corpus rather than asserted.
-    pairs = sorted(near_index.near_pairs, key=lambda p: -p[2])[:400]
+    # Pairs from the band either side of the threshold, so the number in
+    # DECISIONS.md can be argued from this corpus rather than asserted. The
+    # histogram of everything scored goes in the manifest.
+    pairs = sorted(near_index.near_pairs, key=lambda p: -p[2])
     with open(staging / "near_pairs_sample.jsonl", "w", encoding="utf-8", newline="\n") as fh:
-        for a, b, s in pairs:
-            fh.write(json.dumps({"a": a, "b": b, "similarity": s}) + "\n")
+        for a, b, sim in pairs:
+            fh.write(json.dumps({"a": a, "b": b, "similarity": sim}) + "\n")
+    counts["lsh_pairs_scored"] = near_index.scored_pairs
+    counts["lsh_pairs_retained_near_threshold"] = len(pairs)
 
+    SIMILARITY_HISTOGRAM.clear()
+    SIMILARITY_HISTOGRAM.update(near_index.similarity_histogram)
     manifest = build_manifest(raw_dir, sources, counts, funnel, pii_counts,
                               eval_ids_by_lang, contamination, started,
                               final_eval, templated)
@@ -419,6 +426,9 @@ def check_contamination(eval_rows, train_exact, train_translit, near_index,
     return out
 
 
+SIMILARITY_HISTOGRAM: dict[str, int] = {}
+
+
 def build_manifest(raw_dir, sources, counts, funnel, pii_counts,
                    eval_ids_by_lang, contamination, started,
                    final_eval=(), templated=()) -> dict:
@@ -456,6 +466,8 @@ def build_manifest(raw_dir, sources, counts, funnel, pii_counts,
                 "num_perm": dedup.NUM_PERM, "bands": dedup.BANDS,
                 "shingle_words": dedup.SHINGLE_WORDS,
                 "short_doc_words": dedup.SHORT_DOC_WORDS,
+                "dedup_prefix_chars": dedup.DEDUP_PREFIX_CHARS,
+                "max_shingles": dedup.MAX_SHINGLES,
                 "jaccard_threshold": dedup.JACCARD_THRESHOLD,
                 "seed": dedup.SEED,
             },
@@ -468,6 +480,7 @@ def build_manifest(raw_dir, sources, counts, funnel, pii_counts,
             "eval_per_lang": EVAL_PER_LANG,
         },
         "counts": dict(sorted(counts.items())),
+        "similarity_histogram": dict(sorted(SIMILARITY_HISTOGRAM.items())),
         "funnel_by_language": {k: dict(sorted(v.items())) for k, v in sorted(funnel.items())},
         "pii_redactions": dict(sorted(pii_counts.items())),
         "eval_candidates_per_language": {k: len(v) for k, v in sorted(eval_ids_by_lang.items())},

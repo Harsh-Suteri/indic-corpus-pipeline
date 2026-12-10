@@ -33,6 +33,8 @@ MAX_SHINGLES = 200          # bottom-k sketch size
 SHINGLE_WORDS = 5
 SHORT_DOC_WORDS = 20   # below this, word 5-grams are too brittle (see below)
 JACCARD_THRESHOLD = 0.85
+PAIR_BAND = 0.15            # pairs within this of the threshold are retained
+MAX_RETAINED_PAIRS = 300
 SEED = 20261210
 
 _MERSENNE = (1 << 61) - 1
@@ -116,7 +118,14 @@ class NearDupIndex:
         self.threshold = threshold
         self._buckets: dict[bytes, list[str]] = {}
         self._sigs: dict[str, tuple[int, ...]] = {}
+        # Pairs retained for the write-up. Keeping the highest-scoring ones is
+        # useless for justifying a threshold - they are all obvious duplicates.
+        # What a threshold argument needs is the pairs either side of it, so the
+        # band around the threshold is what gets kept, and everything scored is
+        # counted into a histogram.
         self.near_pairs: list[tuple[str, str, float]] = []
+        self.scored_pairs = 0
+        self.similarity_histogram: dict[str, int] = {}
 
     def add(self, doc_id: str, compare_text: str) -> tuple[str | None, float]:
         sig = signature(compare_text)
@@ -130,10 +139,14 @@ class NearDupIndex:
                 sim = estimated_jaccard(sig, self._sigs[other])
                 if sim > best_sim:
                     best_id, best_sim = other, sim
-        # Record every candidate pair we scored, so DECISIONS.md can show
-        # pairs either side of the threshold rather than asserting a number.
         if best_id is not None:
-            self.near_pairs.append((doc_id, best_id, round(best_sim, 4)))
+            self.scored_pairs += 1
+            bucket_key = f"{int(best_sim * 10) / 10:.1f}"
+            self.similarity_histogram[bucket_key] = (
+                self.similarity_histogram.get(bucket_key, 0) + 1)
+            if (abs(best_sim - self.threshold) <= PAIR_BAND
+                    and len(self.near_pairs) < MAX_RETAINED_PAIRS):
+                self.near_pairs.append((doc_id, best_id, round(best_sim, 4)))
         if best_sim >= self.threshold:
             return best_id, best_sim
         # Only non-duplicates join the index: a duplicate must not become the
