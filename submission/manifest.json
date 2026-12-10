@@ -1,0 +1,153 @@
+{
+  "contamination_affected": 12,
+  "counts": {
+    "drop:dedup:exact_duplicate": 2181,
+    "drop:dedup:near_duplicate": 18865,
+    "drop:language:not_target_language:en": 2760,
+    "drop:language:not_target_language:other": 36,
+    "drop:quality:boilerplate": 41,
+    "drop:quality:garbled_encoding": 8,
+    "drop:quality:markup": 385,
+    "drop:quality:repetitive": 1,
+    "drop:quality:symbol_heavy": 4,
+    "drop:quality:too_few_tokens": 388,
+    "drop:quality:too_few_unique_tokens": 119,
+    "drop:quality:too_short_chars": 1053,
+    "drop:read:empty_text": 1,
+    "dropped": 25842,
+    "eval": 198,
+    "eval_excluded_boilerplate": 36,
+    "eval_returned_to_training": 113,
+    "input": 91509,
+    "kept": 65356,
+    "kept_after_decontamination": 65349,
+    "lsh_pairs_retained_near_threshold": 300,
+    "lsh_pairs_scored": 32264
+  },
+  "eval_candidates_per_language": {
+    "hi": 180,
+    "hi-Latn": 180
+  },
+  "eval_excluded_as_boilerplate": 36,
+  "eval_set": {
+    "hi": 98,
+    "hi-Latn": 100
+  },
+  "funnel_by_language": {
+    "en": {
+      "dropped_language": 2760,
+      "seen": 2760
+    },
+    "hi": {
+      "dropped_dedup": 20791,
+      "dropped_quality": 1286,
+      "eval": 134,
+      "kept": 59165,
+      "pii_aadhaar": 12,
+      "pii_email": 33,
+      "pii_pan": 2,
+      "pii_phone": 101,
+      "seen": 81376
+    },
+    "hi-Latn": {
+      "dropped_dedup": 255,
+      "dropped_quality": 713,
+      "eval": 177,
+      "kept": 6191,
+      "seen": 7336
+    },
+    "other": {
+      "dropped_language": 36,
+      "seen": 36
+    }
+  },
+  "generated_at_utc": "2026-12-10T11:42:58Z",
+  "pii_redactions": {
+    "AADHAAR": 12,
+    "EMAIL": 33,
+    "PAN": 2,
+    "PHONE": 101
+  },
+  "runtime_seconds": 572.8,
+  "similarity_histogram": {
+    "0.2": 4,
+    "0.3": 10,
+    "0.4": 39,
+    "0.5": 249,
+    "0.6": 656,
+    "0.7": 4941,
+    "0.8": 16604,
+    "0.9": 9735,
+    "1.0": 26
+  },
+  "sources": [
+    {
+      "downloaded": "2026-12-10",
+      "files": [
+        {
+          "bytes": 99568,
+          "path": "cmu_hinglish_dog/test.parquet",
+          "sha256": "75aac173d55983b24852fc30f097a60e11e9055cfef485b719e80f77d1c7767e"
+        },
+        {
+          "bytes": 843924,
+          "path": "cmu_hinglish_dog/train.parquet",
+          "sha256": "ce36a4aa054be82e6fc6857afa796fd1145b6544566e9151655b799ef17bf22a"
+        },
+        {
+          "bytes": 96336,
+          "path": "cmu_hinglish_dog/validation.parquet",
+          "sha256": "b13707b2fde4203d77a10f7c0e6bfe6ea27ec8014dd7d7cd868ca67f1051cc35"
+        }
+      ],
+      "license": "CC BY-SA 4.0 (per the dataset card)",
+      "name": "cmu_hinglish_dog",
+      "text_field": "translation.hi_en",
+      "url": "https://huggingface.co/datasets/festvox/cmu_hinglish_dog"
+    },
+    {
+      "downloaded": "2026-12-10",
+      "files": [
+        {
+          "bytes": 134883945,
+          "path": "wikipedia_hi/part-0.parquet",
+          "sha256": "48001d229cb28d1e74c1f6bac76a1d0ccfc2ffa05c8fb9c2201a5b56108e7c58"
+        }
+      ],
+      "license": "CC BY-SA 4.0 and GFDL (Wikipedia text)",
+      "name": "wikipedia_hi",
+      "text_field": "text",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia (config 20231101.hi, train shard 0)"
+    }
+  ],
+  "thresholds": {
+    "contamination_near": 0.8,
+    "cross_script_chars": 300,
+    "cross_script_jaccard": 0.6,
+    "cross_script_min_tokens": 12,
+    "dedup": {
+      "bands": 8,
+      "dedup_prefix_chars": 2000,
+      "jaccard_threshold": 0.85,
+      "max_shingles": 200,
+      "num_perm": 64,
+      "seed": 20261210,
+      "shingle_words": 5,
+      "short_doc_words": 20
+    },
+    "devanagari_min_ratio": 0.15,
+    "english_dominance": 3.0,
+    "eval_candidates_per_lang": 180,
+    "eval_per_lang": 100,
+    "hinglish_score_min_ratio": 0.05,
+    "hinglish_strong_min_hits": 1,
+    "max_train_matches": 25,
+    "quality": {
+      "max_digit_ratio": 0.55,
+      "max_repeat_ratio": 0.55,
+      "max_symbol_ratio": 0.45,
+      "min_chars": 20,
+      "min_tokens": 5
+    }
+  }
+}

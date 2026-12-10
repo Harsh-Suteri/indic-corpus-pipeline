@@ -1,0 +1,294 @@
+{"id": "cmu_hinglish_dog:test:1", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 1, "en_stop": 0, "score_ratio": 1.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:2", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:3", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:4", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 2, "en_stop": 0, "score_ratio": 0.2222, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:5", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:6", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:7", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:8", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 15}}
+{"id": "cmu_hinglish_dog:test:9", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:10", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:11", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:12", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:13", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:14", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:15", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 12}}
+{"id": "cmu_hinglish_dog:test:16", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:17", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:18", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:19", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 14}}
+{"id": "cmu_hinglish_dog:test:20", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 14}}
+{"id": "cmu_hinglish_dog:test:21", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:22", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:23", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:24", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:25", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:26", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:27", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:28", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:29", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 11}}
+{"id": "cmu_hinglish_dog:test:30", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:31", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:32", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:33", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:34", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:35", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:36", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:37", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:38", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:39", "status": "kept", "stage": "clean", "reason": "", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:40", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 16}}
+{"id": "cmu_hinglish_dog:test:45", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:48", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 1, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:50", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 1, "en_stop": 0, "score_ratio": 0.1667, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:52", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 1, "weak": 0, "en_stop": 6, "score_ratio": 0.0476, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:53", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:56", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 2, "en_stop": 0, "score_ratio": 0.25, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:57", "status": "dropped", "stage": "language", "reason": "not_target_language:en", "dup_of": null, "evidence": {"strong": 0, "weak": 0, "en_stop": 0, "score_ratio": 0.0, "dev_ratio": 0.0}}
+{"id": "cmu_hinglish_dog:test:68", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 18}}
+{"id": "cmu_hinglish_dog:test:71", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:91", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:test:95", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:113", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:114", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 16}}
+{"id": "cmu_hinglish_dog:test:122", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:124", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:136", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:135"}
+{"id": "cmu_hinglish_dog:test:163", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:194", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 3}}
+{"id": "cmu_hinglish_dog:test:195", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:197", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:202", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:203", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:205", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:209", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 15}}
+{"id": "cmu_hinglish_dog:test:257", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:test:258", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:261", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 13}}
+{"id": "cmu_hinglish_dog:test:262", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 3}}
+{"id": "cmu_hinglish_dog:test:272", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:275", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 11}}
+{"id": "cmu_hinglish_dog:test:307", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:313", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 18}}
+{"id": "cmu_hinglish_dog:test:336", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:338", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 19}}
+{"id": "cmu_hinglish_dog:test:341", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 15}}
+{"id": "cmu_hinglish_dog:test:345", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 18}}
+{"id": "cmu_hinglish_dog:test:353", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 16}}
+{"id": "cmu_hinglish_dog:test:358", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:371", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:396", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:419", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:423", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:444", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:484", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 11}}
+{"id": "cmu_hinglish_dog:test:497", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 3}}
+{"id": "cmu_hinglish_dog:test:500", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 16}}
+{"id": "cmu_hinglish_dog:test:519", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 11}}
+{"id": "cmu_hinglish_dog:test:531", "status": "dropped", "stage": "quality", "reason": "too_short_chars", "dup_of": null, "evidence": {"chars": 17}}
+{"id": "cmu_hinglish_dog:test:571", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:594", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:621", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:110"}
+{"id": "cmu_hinglish_dog:test:624", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:113"}
+{"id": "cmu_hinglish_dog:test:626", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:115"}
+{"id": "cmu_hinglish_dog:test:627", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:116"}
+{"id": "cmu_hinglish_dog:test:628", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:117"}
+{"id": "cmu_hinglish_dog:test:629", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:118"}
+{"id": "cmu_hinglish_dog:test:630", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:119"}
+{"id": "cmu_hinglish_dog:test:631", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:120"}
+{"id": "cmu_hinglish_dog:test:632", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:121"}
+{"id": "cmu_hinglish_dog:test:633", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:122"}
+{"id": "cmu_hinglish_dog:test:634", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:123"}
+{"id": "cmu_hinglish_dog:test:635", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:124"}
+{"id": "cmu_hinglish_dog:test:636", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:125"}
+{"id": "cmu_hinglish_dog:test:637", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:126"}
+{"id": "cmu_hinglish_dog:test:638", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:127"}
+{"id": "cmu_hinglish_dog:test:639", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:128"}
+{"id": "cmu_hinglish_dog:test:640", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:129"}
+{"id": "cmu_hinglish_dog:test:651", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:140"}
+{"id": "cmu_hinglish_dog:test:652", "status": "dropped", "stage": "dedup", "reason": "exact_duplicate", "dup_of": "cmu_hinglish_dog:test:141"}
+{"id": "cmu_hinglish_dog:test:682", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:687", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:test:698", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:test:768", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:790", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:932", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:train:12", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:train:21", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:38", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:44", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:55", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:59", "status": "dropped", "stage": "quality", "reason": "too_few_tokens", "dup_of": null, "evidence": {"tokens": 4}}
+{"id": "cmu_hinglish_dog:train:63", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:68", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:152", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:153", "status": "dropped", "stage": "eval_holdout", "reason": "held_out_for_eval", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:486", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:491", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:746", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:1037", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:train:9", "evidence": {"similarity": 0.9531}}
+{"id": "cmu_hinglish_dog:train:1805", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:1820", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:2605", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:train:742", "evidence": {"similarity": 0.8906}}
+{"id": "cmu_hinglish_dog:train:2832", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:2894", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:2900", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:3550", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:train:9", "evidence": {"similarity": 0.9531}}
+{"id": "cmu_hinglish_dog:train:3706", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:3707", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:3708", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:3709", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:3710", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:3711", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:3869", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:train:2368", "evidence": {"similarity": 0.9062}}
+{"id": "cmu_hinglish_dog:train:3917", "status": "dropped", "stage": "language", "reason": "not_target_language:other", "dup_of": null, "evidence": {"reason": "no letters"}}
+{"id": "cmu_hinglish_dog:train:5233", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:train:3854", "evidence": {"similarity": 0.9688}}
+{"id": "cmu_hinglish_dog:train:5399", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:train:3412", "evidence": {"similarity": 0.9531}}
+{"id": "cmu_hinglish_dog:train:5673", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:train:1602", "evidence": {"similarity": 0.9844}}
+{"id": "cmu_hinglish_dog:train:6221", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:train:3718", "evidence": {"similarity": 0.9531}}
+{"id": "cmu_hinglish_dog:train:6715", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:train:128", "evidence": {"similarity": 0.875}}
+{"id": "cmu_hinglish_dog:validation:41", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:validation:38", "evidence": {"similarity": 0.9531}}
+{"id": "cmu_hinglish_dog:validation:42", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:validation:38", "evidence": {"similarity": 0.9531}}
+{"id": "cmu_hinglish_dog:validation:43", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "cmu_hinglish_dog:validation:38", "evidence": {"similarity": 0.9531}}
+{"id": "wikipedia_hi:part-0:5", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 3}}
+{"id": "wikipedia_hi:part-0:48", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 3}}
+{"id": "wikipedia_hi:part-0:124", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 4}}
+{"id": "wikipedia_hi:part-0:139", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 36}}
+{"id": "wikipedia_hi:part-0:222", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 3}}
+{"id": "wikipedia_hi:part-0:329", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 11}}
+{"id": "wikipedia_hi:part-0:330", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 18}}
+{"id": "wikipedia_hi:part-0:334", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 3}}
+{"id": "wikipedia_hi:part-0:493", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 3}}
+{"id": "wikipedia_hi:part-0:662", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "wikipedia_hi:part-0:653", "evidence": {"similarity": 0.8594}}
+{"id": "wikipedia_hi:part-0:697", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 10}}
+{"id": "wikipedia_hi:part-0:744", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:745", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 3}}
+{"id": "wikipedia_hi:part-0:817", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 3}}
+{"id": "wikipedia_hi:part-0:830", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 4}}
+{"id": "wikipedia_hi:part-0:868", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 4}}
+{"id": "wikipedia_hi:part-0:875", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 18}}
+{"id": "wikipedia_hi:part-0:969", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 14}}
+{"id": "wikipedia_hi:part-0:980", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 3}}
+{"id": "wikipedia_hi:part-0:1170", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 4}}
+{"id": "wikipedia_hi:part-0:1173", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 4}}
+{"id": "wikipedia_hi:part-0:1321", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "Read More"}}
+{"id": "wikipedia_hi:part-0:1328", "status": "dropped", "stage": "quality", "reason": "markup", "dup_of": null, "evidence": {"markup_hits": 14}}
+{"id": "wikipedia_hi:part-0:1584", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "Read More"}}
+{"id": "wikipedia_hi:part-0:1789", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "wikipedia_hi:part-0:1786", "evidence": {"similarity": 0.8906}}
+{"id": "wikipedia_hi:part-0:2240", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "Read more"}}
+{"id": "wikipedia_hi:part-0:2766", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:2831", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "wikipedia_hi:part-0:2828", "evidence": {"similarity": 0.8906}}
+{"id": "wikipedia_hi:part-0:3032", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "wikipedia_hi:part-0:3028", "evidence": {"similarity": 0.9062}}
+{"id": "wikipedia_hi:part-0:3047", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "wikipedia_hi:part-0:2998", "evidence": {"similarity": 0.875}}
+{"id": "wikipedia_hi:part-0:3051", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "wikipedia_hi:part-0:3028", "evidence": {"similarity": 0.9375}}
+{"id": "wikipedia_hi:part-0:3059", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "wikipedia_hi:part-0:3028", "evidence": {"similarity": 0.9062}}
+{"id": "wikipedia_hi:part-0:3066", "status": "dropped", "stage": "dedup", "reason": "near_duplicate", "dup_of": "wikipedia_hi:part-0:3028", "evidence": {"similarity": 0.9219}}
+{"id": "wikipedia_hi:part-0:3427", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "Subscribe now"}}
+{"id": "wikipedia_hi:part-0:3605", "status": "dropped", "stage": "quality", "reason": "garbled_encoding", "dup_of": null, "evidence": {"hit": "�"}}
+{"id": "wikipedia_hi:part-0:4919", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "Read more"}}
+{"id": "wikipedia_hi:part-0:6050", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:6053", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:10189", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:10980", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:11961", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:11989", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:12027", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:12072", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:13443", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13680", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13717", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13718", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13719", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13720", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13721", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13722", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13723", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13724", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13725", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13726", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:13727", "status": "dropped", "stage": "quality", "reason": "boilerplate", "dup_of": null, "evidence": {"hit": "यहाँ क्लिक करें"}}
+{"id": "wikipedia_hi:part-0:14048", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:14552", "status": "dropped", "stage": "quality", "reason": "symbol_heavy", "dup_of": null, "evidence": {"symbol_ratio": 0.455}}
+{"id": "wikipedia_hi:part-0:15404", "status": "dropped", "stage": "quality", "reason": "garbled_encoding", "dup_of": null, "evidence": {"hit": "�"}}
+{"id": "wikipedia_hi:part-0:18446", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18447", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18454", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18484", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18488", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18489", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18490", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18495", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18504", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18509", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18510", "status": "dropped", "stage": "quality", "reason": "too_few_unique_tokens", "dup_of": null, "evidence": {"unique": 3}}
+{"id": "wikipedia_hi:part-0:18583", "status": "dropped", "stage": "quality", "reason": "garbled_encoding", "dup_of": null, "evidence": {"hit": "�"}}
+{"id": "wikipedia_hi:part-0:19687", "status": "dropped", "stage": "quality", "reason": "garbled_encoding", "dup_of": null, "evidence": {"hit": "�"}}
+{"id": "wikipedia_hi:part-0:30584", "status": "dropped", "stage": "quality", "reason": "garbled_encoding", "dup_of": null, "evidence": {"hit": "�"}}
+{"id": "wikipedia_hi:part-0:38384", "status": "dropped", "stage": "quality", "reason": "repetitive", "dup_of": null, "evidence": {"repeat_ratio": 0.556}}
+{"id": "wikipedia_hi:part-0:48751", "status": "dropped", "stage": "quality", "reason": "symbol_heavy", "dup_of": null, "evidence": {"symbol_ratio": 0.471}}
+{"id": "wikipedia_hi:part-0:51044", "status": "dropped", "stage": "quality", "reason": "garbled_encoding", "dup_of": null, "evidence": {"hit": "�"}}
+{"id": "wikipedia_hi:part-0:52897", "status": "dropped", "stage": "quality", "reason": "symbol_heavy", "dup_of": null, "evidence": {"symbol_ratio": 0.484}}
+{"id": "wikipedia_hi:part-0:53611", "status": "dropped", "stage": "read", "reason": "empty_text", "dup_of": null}
+{"id": "wikipedia_hi:part-0:54343", "status": "dropped", "stage": "quality", "reason": "garbled_encoding", "dup_of": null, "evidence": {"hit": "�"}}
+{"id": "wikipedia_hi:part-0:55466", "status": "dropped", "stage": "quality", "reason": "symbol_heavy", "dup_of": null, "evidence": {"symbol_ratio": 0.468}}
+{"id": "wikipedia_hi:part-0:81546", "status": "dropped", "stage": "quality", "reason": "garbled_encoding", "dup_of": null, "evidence": {"hit": "�"}}
+{"id": "wikipedia_hi:part-0:7856", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7861", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7863", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7865", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7866", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7868", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7869", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7870", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7873", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7875", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7877", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7880", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7883", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7885", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7887", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:7888", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:19219", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:20499", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:20500", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "wikipedia_hi:part-0:20501", "status": "dropped", "stage": "contamination", "reason": "leaks_eval_item", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:122", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:163", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:258", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:272", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:45", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:682", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:test:95", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:1294", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:152", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:160", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:1602", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:1643", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:1844", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:1902", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:1911", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:2055", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:2060", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:2194", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:2263", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "cmu_hinglish_dog:train:2297", "status": "kept", "stage": "clean", "reason": "surplus_eval_candidate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:15890", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:16339", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:25597", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:29048", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:29456", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:43001", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:43004", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:43049", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:43438", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:44393", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:45229", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:45986", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:46026", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:46122", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:56295", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:56493", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:59561", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:59727", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:59948", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}
+{"id": "wikipedia_hi:part-0:60446", "status": "kept", "stage": "clean", "reason": "eval_item_excluded_as_boilerplate", "dup_of": null}

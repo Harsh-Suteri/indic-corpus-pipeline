@@ -1,0 +1,36 @@
+{"eval_id": "wikipedia_hi:part-0:15890", "train_match_count": 132, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:16339", "train_match_count": 83, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:25597", "train_match_count": 63, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:29048", "train_match_count": 125, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:29456", "train_match_count": 271, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:43001", "train_match_count": 184, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:43004", "train_match_count": 984, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:43049", "train_match_count": 379, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:43438", "train_match_count": 529, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:44393", "train_match_count": 485, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:45229", "train_match_count": 993, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:45986", "train_match_count": 1001, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:46026", "train_match_count": 882, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:46122", "train_match_count": 906, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:56295", "train_match_count": 6710, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:56493", "train_match_count": 6711, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:59561", "train_match_count": 6710, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:59727", "train_match_count": 6709, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:59948", "train_match_count": 6710, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:60446", "train_match_count": 6711, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:60796", "train_match_count": 6711, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:60818", "train_match_count": 6711, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:60926", "train_match_count": 6710, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:61242", "train_match_count": 6711, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:61441", "train_match_count": 6711, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:61734", "train_match_count": 6711, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:61804", "train_match_count": 6711, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:62186", "train_match_count": 6712, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:64193", "train_match_count": 6713, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:64884", "train_match_count": 6712, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:65652", "train_match_count": 6711, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:65796", "train_match_count": 1173, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:67219", "train_match_count": 139, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:7164", "train_match_count": 784, "method": ["cross_script", "near_duplicate"]}
+{"eval_id": "wikipedia_hi:part-0:76482", "train_match_count": 70, "method": ["cross_script"]}
+{"eval_id": "wikipedia_hi:part-0:9321", "train_match_count": 166, "method": ["cross_script"]}
